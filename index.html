@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blindagem Simples | Fernando Vale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #0f172a;
+            --gold: #b48a3d;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --alert-bg: #fffbeb;
+            --info-bg: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.8; font-size: 17px; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--navy); line-height: 1.3; }
+
+        nav { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 1000; padding: 0.8rem 2rem; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-profile { display: flex; align-items: center; gap: 0.5rem; }
+        .nav-profile i { font-size: 1.5rem; color: var(--gold); }
+        .nav-profile span { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; color: var(--navy); }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .btn-print { background: var(--navy); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+        .btn-print:hover { background: var(--gold); }
+
+        .cover { background: linear-gradient(135deg, var(--navy) 0%, #1a2b45 100%); color: white; padding: 6rem 2rem; text-align: center; }
+        .cover-content { max-width: 800px; margin: 0 auto; }
+        .cover-badge { display: inline-block; background: rgba(180, 138, 61, 0.2); border: 1px solid var(--gold); color: var(--gold); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem; }
+        .cover h1 { font-size: 4rem; color: white; margin-bottom: 1rem; }
+        .cover h1 span { color: var(--gold); display: block; font-size: 2.5rem; margin-top: 0.5rem; }
+        .cover-subtitle { font-size: 1.3rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 3rem; }
+        .cover-author { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 2rem; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 4rem 2rem; }
+        section { background: var(--bg-card); padding: 3rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-bottom: 3rem; border: 1px solid var(--border); }
+        .section-number { color: var(--gold); font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; display: block; }
+        section h2 { font-size: 2.2rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem; }
+        .alert-box { background: var(--alert-bg); border-left: 4px solid var(--gold); padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 2rem 0; font-style: italic; }
+        .alert-box i { color: var(--gold); margin-right: 0.5rem; }
+        .info-box { background: var(--info-bg); border-left: 4px solid var(--navy); padding: 1.5rem; border-radius: 0 8px 8px 0; margin: 2rem 0; }
+        .time-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--navy); color: white; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; margin-top: 1rem; }
+        .toc-list { list-style: none; }
+        .toc-list li { padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+        .toc-list a { text-decoration: none; color: var(--text-main); font-weight: 500; }
+        .toc-list a:hover { color: var(--gold); }
+        .summary-table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+        .summary-table th { background: var(--navy); color: white; padding: 1rem; text-align: left; }
+        .summary-table td { padding: 1rem; border-bottom: 1px solid var(--border); }
+        .summary-table tr:nth-child(even) { background: var(--bg-body); }
+        .author-icon { width: 100px; height: 100px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 3rem; margin: 0 auto 1.5rem; }
+        footer { background: var(--navy); color: white; text-align: center; padding: 3rem 2rem; margin-top: 4rem; }
+        footer .gold { color: var(--gold); font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .cover h1 { font-size: 2.5rem; }
+            .cover h1 span { font-size: 1.8rem; }
+            section { padding: 2rem 1.5rem; }
+            .nav-links { display: none; }
+            .nav-profile span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-profile">
+                <i class="fas fa-user-tie"></i>
+                <span>Fernando Vale</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#sumario">Sumário</a></li>
+                <li><a href="#passo-0">Passos</a></li>
+                <li><a href="#resumo">Resumo</a></li>
+                <li><a href="#autor">Autor</a></li>
+            </ul>
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-file-pdf"></i> Salvar PDF</button>
+        </div>
+    </nav>
+
+    <header class="cover">
+        <div class="cover-content">
+            <span class="cover-badge">Guia Definitivo para Advogados</span>
+            <h1>BLINDAGEM <span>SIMPLES</span></h1>
+            <p class="cover-subtitle">Como Proteger Seus Clientes Contra Golpes</p>
+            <div class="cover-author">
+                <p style="font-size: 1.1rem; color: white; font-weight: 600;">Fernando Vale</p>
+                <p>Advogado • Belo Horizonte, 19 de setembro de 2026</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="sumario">
+            <span class="section-number">Navegação</span>
+            <h2>Sumário</h2>
+            <ul class="toc-list">
+                <li><a href="#prefacio">Prefácio</a> <span>03</span></li>
+                <li><a href="#introducao">Introdução</a> <span>04</span></li>
+                <li><a href="#passo-0">0. Alinhe sua Equipe</a> <span>05</span></li>
+                <li><a href="#passo-1">1. Rodapé de Documentos</a> <span>06</span></li>
+                <li><a href="#passo-2">2. Assinatura de E-mail</a> <span>07</span></li>
+                <li><a href="#passo-3">3. Bio do WhatsApp</a> <span>08</span></li>
+                <li><a href="#passo-4">4. Mensagem Fixada</a> <span>09</span></li>
+                <li><a href="#passo-5">5. Regra de Ouro</a> <span>10</span></li>
+                <li><a href="#passo-6">6. Conta Imutável</a> <span>11</span></li>
+                <li><a href="#passo-7">7. Combate à Urgência</a> <span>12</span></li>
+                <li><a href="#passo-8">8. Canal Cruzado</a> <span>13</span></li>
+                <li><a href="#resumo">Resumo</a> <span>14</span></li>
+                <li><a href="#autor">Sobre o Autor</a> <span>15</span></li>
+            </ul>
+        </section>
+
+        <section id="prefacio">
+            <span class="section-number">Abertura</span>
+            <h2>Prefácio</h2>
+            <p>Ao longo de duas décadas de advocacia, testemunhei a transformação digital da profissão. Em todas essas fases, uma constante: o golpista se adapta mais rápido do que os sistemas de segurança.</p>
+            <p>Esta edição nasceu de um pedido recorrente de colegas. A pergunta é sempre a mesma: "Fernando, qual a tecnologia que eu preciso comprar?" Minha resposta: nenhuma.</p>
+            <p>Cada prática aqui descrita foi testada em meu escritório. Nenhuma exige mais do que cinco minutos. Nenhuma custa um centavo.</p>
+            <p style="margin-top: 2rem;"><strong>Fernando Vale</strong><br>Belo Horizonte, 19 de setembro de 2026</p>
+        </section>
+
+        <section id="introducao">
+            <span class="section-number">Contexto</span>
+            <h2>Introdução</h2>
+            <p>Advogados têm sido alvo crescente de golpistas. O criminoso coleta informações públicas e constrói uma abordagem convincente.</p>
+            <p>A proteção efetiva está na repetição de práticas simples, que criam no cliente uma memória de segurança. Medidas eficazes e despretensiosas — implementáveis hoje, sem gastar nada.</p>
+        </section>
+
+        <section id="passo-0">
+            <span class="section-number">Fundação</span>
+            <h2>0. Alinhe sua Equipe</h2>
+            <p>De nada adianta aplicar as regras se a equipe não segue o mesmo padrão. Reúna sua equipe por 15 minutos. A blindagem só funciona com consistência.</p>
+            <span class="time-badge"><i class="far fa-clock"></i> 15 minutos</span>
+        </section>
+
+        <section id="passo-1">
+            <span class="section-number">Defesa Ativa</span>
+            <h2>1. Rodapé de Documentos</h2>
+            <p>Coloque no rodapé de petições e e-mails:</p>
+            <div class="alert-box"><i class="fas fa-exclamation-triangle"></i> [Nome do Escritório] nunca solicita pagamentos por WhatsApp. Confirme sempre pelo telefone [seu número].</div>
+            <p>Este aviso acompanha toda peça — inclusive nos autos, onde o golpista extrai dados. É gestão de riscos aplicada à peça processual.</p>
+            <span class="time-badge"><i class="far fa-clock"></i> 3 minutos</span>
+        </section>
+
+        <section id="passo-2">
+            <span class="section-number">Automação</span>
+            <h2>2. Assinatura de E-mail</h2>
+            <div class="alert-box"><i class="fas fa-envelope"></i> Este escritório nunca solicita pagamentos via WhatsApp. Confirme pelo telefone [seu número].</div>
+            <span class="time-badge"><i class="far fa-clock"></i> 2 minutos</span>
+        </section>
+
+        <section id="passo-3">
+            <span class="section-number">Presença Digital</span>
+            <h2>3. Bio do WhatsApp Business</h2>
+            <div class="alert-box"><i class="fas fa-lock"></i> Nunca solicitamos pagamentos por aqui. Confirme pelo telefone [seu número].</div>
+            <span class="time-badge"><i class="far fa-clock"></i> 1 minuto</span>
+        </section>
+
+        <section id="passo-4">
+            <span class="section-number">Destaque</span>
+            <h2>4. Mensagem Fixada</h2>
+            <p>Fixe um aviso no topo da conversa do WhatsApp. Renove a cada 30 dias.</p>
+            <span class="time-badge"><i class="far fa-clock"></i> 30 segundos</span>
+        </section>
+
+        <section id="passo-5">
+            <span class="section-number">Psicologia</span>
+            <h2>5. Regra de Ouro</h2>
+            <div class="alert-box"><i class="fas fa-shield-alt"></i> "Nunca confirme dados. Só pergunte de volta."</div>
+            <p>Isso quebra o roteiro do golpista instantaneamente.</p>
+        </section>
+
+        <section id="passo-6">
+            <span class="section-number">Contratual</span>
+            <h2>6. Conta Imutável</h2>
+            <div class="alert-box"><i class="fas fa-file-contract"></i> Inclua no contrato: "Dados bancários NUNCA serão alterados sem comunicação prévia por escrito."</div>
+        </section>
+
+        <section id="passo-7">
+            <span class="section-number">Quebra de Padrão</span>
+            <h2>7. Combate à Urgência</h2>
+            <div class="alert-box"><i class="fas fa-hourglass-half"></i> "Pedido urgente é suspeito. Advogado não cobra com pressa."</div>
+        </section>
+
+        <section id="passo-8">
+            <span class="section-number">Verificação</span>
+            <h2>8. Canal Cruzado</h2>
+            <div class="alert-box"><i class="fas fa-mobile-alt"></i> "Se pedirem dinheiro, ligue para o telefone fixo do escritório."</div>
+            <p>O golpista raramente tem acesso a dois canais simultâneos.</p>
+        </section>
+
+        <section id="resumo">
+            <span class="section-number">Consolidação</span>
+            <h2>Resumo</h2>
+            <table class="summary-table">
+                <thead><tr><th>Prática</th><th>Tempo</th></tr></thead>
+                <tbody>
+                    <tr><td>0. Alinhamento da Equipe</td><td>15 min</td></tr>
+                    <tr><td>1. Rodapé</td><td>3 min</td></tr>
+                    <tr><td>2. Assinatura E-mail</td><td>2 min</td></tr>
+                    <tr><td>3. Bio WhatsApp</td><td>1 min</td></tr>
+                    <tr><td>4. Mensagem Fixada</td><td>30s</td></tr>
+                    <tr><td>5. Regra de Ouro</td><td>1 conversa</td></tr>
+                    <tr><td>6. Cláusula</td><td>5 min</td></tr>
+                    <tr><td>7. Urgência</td><td>Permanente</td></tr>
+                    <tr><td>8. Canal Cruzado</td><td>1 conversa</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Comece hoje!</strong> Em menos de 30 minutos, você terá uma blindagem efetiva.</p>
+        </section>
+
+        <section id="autor">
+            <span class="section-number">Créditos</span>
+            <h2>Sobre o Autor</h2>
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <div class="author-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 style="margin-top: 0;">Fernando Vale</h3>
+                <p style="color: var(--gold); font-weight: 600; margin-bottom: 1rem;">Advogado • Especialista em Direito Digital</p>
+                <p>20+ anos de experiência em Belo Horizonte. Orienta colegas sobre práticas de segurança para escritórios de advocacia.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="gold">© 2026 Fernando Vale. Todos os direitos reservados.</p>
+        <p>Compartilhe livremente mantendo a autoria.</p>
+    </footer>
+
+</body>
+</html>
